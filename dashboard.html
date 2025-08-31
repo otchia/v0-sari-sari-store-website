@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sari-Sari Store Owner Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-gray-100">
+  <div class="flex">
+    <!-- Sidebar -->
+    <div class="sidebar bg-blue-800 text-white w-64 fixed h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-center mb-8">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fb9ed73-2459-4e9c-ba6b-c184d61c8902.png" 
+               alt="Sari-Sari Store logo" class="w-12 h-12 rounded-full mr-3">
+          <h1 class="text-xl font-bold">Sari-Sari Store</h1>
+        </div>
+        <nav class="space-y-2">
+          <a href="dashboard.html" class="flex items-center p-3 bg-blue-700 rounded-lg"><i class="fas fa-tachometer-alt mr-3"></i> Dashboard</a>
+          <a href="orders.html" class="flex items-center p-3 hover:bg-blue-700 rounded-lg"><i class="fas fa-shopping-cart mr-3"></i> Orders</a>
+          <a href="inventory.html" class="flex items-center p-3 hover:bg-blue-700 rounded-lg"><i class="fas fa-boxes mr-3"></i> Inventory</a>
+          <a href="customers.html" class="flex items-center p-3 hover:bg-blue-700 rounded-lg"><i class="fas fa-users mr-3"></i> Customers</a>
+          <a href="analytics.html" class="flex items-center p-3 hover:bg-blue-700 rounded-lg"><i class="fas fa-chart-line mr-3"></i> Analytics</a>
+          <a href="settings.html" class="flex items-center p-3 hover:bg-blue-700 rounded-lg"><i class="fas fa-cog mr-3"></i> Settings</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="ml-64 flex-1 p-8">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-bold text-gray-800">Owner Dashboard</h2>
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <i class="fas fa-bell text-gray-600 text-xl"></i>
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">3</span>
+          </div>
+          <div class="flex items-center">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3659f93a-e121-478f-9f14-332bb618c8a9.png" 
+                 alt="Owner" class="w-10 h-10 rounded-full">
+            <span class="ml-2 text-gray-700">Store Owner</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow flex items-center">
+          <div class="p-3 bg-blue-100 rounded-full"><i class="fas fa-shopping-cart text-blue-600 text-xl"></i></div>
+          <div class="ml-4"><p class="text-gray-600">Today's Orders</p><p class="text-2xl font-bold">24</p></div>
+        </div>
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow flex items-center">
+          <div class="p-3 bg-green-100 rounded-full"><i class="fas fa-peso-sign text-green-600 text-xl"></i></div>
+          <div class="ml-4"><p class="text-gray-600">Today's Revenue</p><p class="text-2xl font-bold">₱8,450</p></div>
+        </div>
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow flex items-center">
+          <div class="p-3 bg-yellow-100 rounded-full"><i class="fas fa-users text-yellow-600 text-xl"></i></div>
+          <div class="ml-4"><p class="text-gray-600">New Customers</p><p class="text-2xl font-bold">5</p></div>
+        </div>
+        <div class="dashboard-card bg-white p-6 rounded-lg shadow flex items-center">
+          <div class="p-3 bg-red-100 rounded-full"><i class="fas fa-exclamation-triangle text-red-600 text-xl"></i></div>
+          <div class="ml-4"><p class="text-gray-600">Low Stock Items</p><p class="text-2xl font-bold">3</p></div>
+        </div>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <div class="bg-white rounded-lg shadow mb-8">
+        <div class="p-6 border-b"><h3 class="text-lg font-semibold text-gray-800">Recent Orders</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Order ID</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Items</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">#ORD-001</td>
+                <td class="px-6 py-4 whitespace-nowrap">Maria Santos</td>
+                <td class="px-6 py-4 whitespace-nowrap">5 items</td>
+                <td class="px-6 py-4 whitespace-nowrap">₱350</td>
+                <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 py-1 text-xs rounded-full order-status-pending">Pending</span></td>
+                <td class="px-6 py-4 whitespace-nowrap">Today, 10:30 AM</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                  <button class="text-green-600 hover:text-green-800"><i class="fas fa-check"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">#ORD-002</td>
+                <td class="px-6 py-4 whitespace-nowrap">Juan dela Cruz</td>
+                <td class="px-6 py-4 whitespace-nowrap">3 items</td>
+                <td class="px-6 py-4 whitespace-nowrap">₱180</td>
+                <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 py-1 text-xs rounded-full order-status-processing">Processing</span></td>
+                <td class="px-6 py-4 whitespace-nowrap">Today, 9:15 AM</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                  <button class="text-green-600 hover:text-green-800"><i class="fas fa-check"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">#ORD-003</td>
+                <td class="px-6 py-4 whitespace-nowrap">Ana Reyes</td>
+                <td class="px-6 py-4 whitespace-nowrap">8 items</td>
+                <td class="px-6 py-4 whitespace-nowrap">₱620</td>
+                <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 py-1 text-xs rounded-full order-status-completed">Completed</span></td>
+                <td class="px-6 py-4 whitespace-nowrap">Yesterday</td>
+                <td class="px-6 py-4 whitespace-nowrap"><button class="text-blue-600 hover:text-blue-800"><i class="fas fa-eye"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inventory and Analytics -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-lg shadow">
+          <div class="p-6 border-b"><h3 class="text-lg font-semibold text-gray-800">Inventory Overview</h3></div>
+          <div class="p-6">
+            <div class="mb-4">
+              <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Soft Drinks</span><span class="text-sm font-medium">45/100 units</span></div>
+              <div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-green-500 h-2 rounded-full" style="width:45%"></div></div>
+            </div>
+            <div class="mb-4">
+              <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Snacks</span><span class="text-sm font-medium">12/50 units</span></div>
+              <div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-yellow-500 h-2 rounded-full" style="width:24%"></div></div>
+            </div>
+            <div class="mb-4">
+              <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Rice & Grains</span><span class="text-sm font-medium">8/30 units</span></div>
+              <div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-red-500 h-2 rounded-full" style="width:27%"></div></div>
+            </div>
+            <div class="mb-4">
+              <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Canned Goods</span><span class="text-sm font-medium">35/60 units</span></div>
+              <div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-blue-500 h-2 rounded-full" style="width:58%"></div></div>
+            </div>
+            <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Manage Inventory</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow">
+          <div class="p-6 border-b"><h3 class="text-lg font-semibold text-gray-800">Sales Analytics</h3></div>
+          <div class="p-6">
+            <div class="chart-container"><canvas id="salesChart"></canvas></div>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div class="text-center p-4 bg-blue-50 rounded-lg">
+                <p class="text-2xl font-bold text-blue-600">₱24,800</p>
+                <p class="text-sm text-gray-600">Weekly Revenue</p>
+              </div>
+              <div class="text-center p-4 bg-green-50 rounded-lg">
+                <p class="text-2xl font-bold text-green-600">+15%</p>
+                <p class="text-sm text-gray-600">Growth Rate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="mt-8 bg-white rounded-lg shadow">
+        <div class="p-6 border-b"><h3 class="text-lg font-semibold text-gray-800">Quick Actions</h3></div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+          <button class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100"><i class="fas fa-plus-circle text-blue-600 text-2xl mb-2"></i><span class="text-sm">Add Product</span></button>
+          <button class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100"><i class="fas fa-file-invoice-dollar text-green-600 text-2xl mb-2"></i><span class="text-sm">Generate Report</span></button>
+          <button class="flex flex-col items-center p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100"><i class="fas fa-bell text-yellow-600 text-2xl mb-2"></i><span class="text-sm">Send Notification</span></button>
+          <button class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100"><i class="fas fa-cog text-purple-600 text-2xl mb-2"></i><span class="text-sm">Store Settings</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

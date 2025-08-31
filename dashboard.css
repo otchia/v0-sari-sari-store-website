@@ -1,0 +1,42 @@
+/* Dashboard Styles */
+body {
+  font-family: 'Arial', sans-serif;
+}
+
+.sidebar {
+  min-height: 100vh;
+}
+
+.dashboard-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.order-status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.order-status-processing {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.order-status-completed {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.order-status-cancelled {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders - Sari-Sari Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="orders-styles.css">
+</head>
+<body>
+  <div class="flex">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <h1>Sari-Sari Store</h1>
+      </div>
+      <nav>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="orders.html" class="nav-item active"><i class="fas fa-shopping-cart"></i> Orders</a>
+        <a href="inventory.html" class="nav-item"><i class="fas fa-boxes"></i> Inventory</a>
+        <a href="customers.html" class="nav-item"><i class="fas fa-users"></i> Customers</a>
+        <a href="analytics.html" class="nav-item"><i class="fas fa-chart-line"></i> Analytics</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header">
+        <h2>Orders</h2>
+        <div class="actions">
+          <input type="text" id="searchBar" placeholder="Search orders...">
+          <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Orders</h3>
+        <div class="table-wrapper">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-001</td>
+                <td>Maria Santos</td>
+                <td>5 items</td>
+                <td>₱350</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td>Today, 10:30 AM</td>
+                <td>
+                  <button class="btn-view"><i class="fas fa-eye"></i></button>
+                  <button class="btn-complete"><i class="fas fa-check"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-002</td>
+                <td>Juan dela Cruz</td>
+                <td>3 items</td>
+                <td>₱180</td>
+                <td><span class="badge processing">Processing</span></td>
+                <td>Today, 9:15 AM</td>
+                <td>
+                  <button class="btn-view"><i class="fas fa-eye"></i></button>
+                  <button class="btn-complete"><i class="fas fa-check"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-003</td>
+                <td>Ana Reyes</td>
+                <td>8 items</td>
+                <td>₱620</td>
+                <td><span class="badge completed">Completed</span></td>
+                <td>Yesterday</td>
+                <td>
+                  <button class="btn-view"><i class="fas fa-eye"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    // Simple search & filter
+    const searchBar = document.getElementById("searchBar");
+    const statusFilter = document.getElementById("statusFilter");
+    const tableRows = document.querySelectorAll("#ordersTable tbody tr");
+
+    function filterOrders() {
+      const searchText = searchBar.value.toLowerCase();
+      const filterStatus = statusFilter.value;
+
+      tableRows.forEach(row => {
+        const cells = row.querySelectorAll("td");
+        const status = cells[4].textContent.trim();
+        const rowText = row.textContent.toLowerCase();
+
+        const matchesSearch = rowText.includes(searchText);
+        const matchesStatus = filterStatus === "all" || status === filterStatus;
+
+        row.style.display = matchesSearch && matchesStatus ? "" : "none";
+      });
+    }
+
+    searchBar.addEventListener("keyup", filterOrders);
+    statusFilter.addEventListener("change", filterOrders);
+  </script>
+</body>
+</html>

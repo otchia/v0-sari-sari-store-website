@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - Sari-Sari Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="customers-styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1 class="logo">Sari-Sari Store</h1>
+      <nav>
+        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="orders.html"><i class="fas fa-shopping-cart"></i> Orders</a>
+        <a href="inventory.html"><i class="fas fa-boxes"></i> Inventory</a>
+        <a href="customers.html" class="active"><i class="fas fa-users"></i> Customers</a>
+        <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+        <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header>
+        <h2>Customers</h2>
+        <input type="text" id="searchBar" placeholder="Search customers...">
+      </header>
+
+      <section class="card">
+        <h3>Customer List</h3>
+        <div class="table-container">
+          <table id="customerTable">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>C001</td>
+                <td>Maria Santos</td>
+                <td>maria@example.com</td>
+                <td>09123456789</td>
+                <td>
+                  <button class="edit"><i class="fas fa-edit"></i></button>
+                  <button class="delete"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>C002</td>
+                <td>Juan dela Cruz</td>
+                <td>juan@example.com</td>
+                <td>09123456788</td>
+                <td>
+                  <button class="edit"><i class="fas fa-edit"></i></button>
+                  <button class="delete"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <a href="dashboard.html" class="btn-back">Back to Dashboard</a>
+    </main>
+  </div>
+
+  <script src="customers.js"></script>
+</body>
+</html>
